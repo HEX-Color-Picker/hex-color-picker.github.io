@@ -51,7 +51,7 @@ Built with [Astro](https://astro.build) and TypeScript, deployed to GitHub Pages
 
 ## Contributing
 
-Spotted a bug, a translation that reads oddly, or have an idea? [Open an issue](https://github.com/hex-color-picker/hex-color-picker.github.io/issues) or send a pull request.
+Spotted a bug, a translation that reads oddly, or have an idea? [Open an issue](https://github.com/HEX-Color-Picker/hex-color-picker.github.io/issues) or send a pull request.
 
 ## License
 

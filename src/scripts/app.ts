@@ -37,7 +37,10 @@ function swatch(h: string) {
   return li;
 }
 
-function render(opts: { fromInput?: boolean; fromHsv?: boolean } = {}) {
+let touched = false;
+
+function render(opts: { fromInput?: boolean; fromHsv?: boolean; boot?: boolean } = {}) {
+  if (!opts.boot) touched = true;
   const rgb = hexToRgb(current);
   if (!opts.fromHsv) state = { ...rgbToHsv(rgb), h: rgbToHsv(rgb).s === 0 ? state.h : rgbToHsv(rgb).h };
 
@@ -85,10 +88,13 @@ function render(opts: { fromInput?: boolean; fromHsv?: boolean } = {}) {
   setGrade($('cwg'), cw);
   setGrade($('cbg'), cb);
 
-  history.replaceState(null, '', `#${current.slice(1)}`);
-  document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((a) => {
-    a.hash = current.slice(1);
-  });
+  // Keep the URL clean on load; only reflect the color once the user changes it.
+  if (touched) {
+    history.replaceState(null, '', `${location.pathname}${location.search}#${current.slice(1)}`);
+    document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((a) => {
+      a.hash = current.slice(1);
+    });
+  }
 }
 
 function setHex(hex: string, opts: { fromInput?: boolean } = {}) {
@@ -218,20 +224,8 @@ eyedrop.addEventListener('click', async () => {
   }
 });
 
-/* ---- Language menu: close on outside click / Escape ---- */
-const langMenu = document.querySelector<HTMLDetailsElement>('details.lang');
-document.addEventListener('click', (e) => {
-  if (langMenu?.open && !langMenu.contains(e.target as Node)) langMenu.open = false;
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && langMenu?.open) {
-    langMenu.open = false;
-    langMenu.querySelector('summary')?.focus();
-  }
-});
-
 /* ---- Boot ---- */
 const fromHash = normalizeHex(location.hash.slice(1));
 if (fromHash) current = fromHash;
-render();
+render({ boot: true });
 renderHistory();

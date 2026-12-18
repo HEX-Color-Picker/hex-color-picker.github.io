@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
 import { formats, inkFor, hexToRgb, scale, harmonies, contrast } from '../lib/color';
-import { dicts, locales, localePath, fill, type LocaleCode } from '../i18n';
+import { dicts, winDicts, locales, localePath, windowsPath, fill, SITE_REPO, type LocaleCode } from '../i18n';
 
 interface Props { lang: LocaleCode }
 const { lang } = Astro.props;
 const t = dicts[lang];
+const w = winDicts[lang];
 const loc = locales.find((l) => l.code === lang)!;
 
 const start = '#00A88F';
@@ -65,20 +67,7 @@ const clientStrings = {
 >
   <div class="app" id="app" style={`--c:${start};--ink:${ink}`} data-i18n={JSON.stringify(clientStrings)}>
     <section class="stage">
-      <header class="bar">
-        <a class="brand" href="/">
-          <img src="/logo.svg" alt="" width="28" height="28" />
-          <span>HEX Color Picker</span>
-        </a>
-        <details class="lang">
-          <summary><span class="sr-only">{t.language}: </span>{loc.name}</summary>
-          <ul>
-            {locales.map((l) => (
-              <li><a href={localePath(l.code)} data-locale-link hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.name}</a></li>
-            ))}
-          </ul>
-        </details>
-      </header>
+      <SiteHeader lang={lang} />
 
       <div class="stage-body">
         <div class="readout">
@@ -164,6 +153,15 @@ const clientStrings = {
         <h2 id="about-h">{t.howH}</h2>
         {t.howP.map((p) => <p set:html={p} />)}
       </section>
+      <section class="block promo" aria-labelledby="promo-h">
+        <img src="/windows/app-icon.webp" alt="" width="72" height="72" loading="lazy" />
+        <div>
+          <h2 id="promo-h">{w.homeH}</h2>
+          <p>{w.homeP}</p>
+        </div>
+        <a class="btn-dark" href={windowsPath(lang)}>{w.homeCta}</a>
+      </section>
+
       <section class="block faq" aria-labelledby="faq-h">
         <h2 id="faq-h">{t.faqH}</h2>
         {faq.map(([q, a], i) => (
@@ -176,7 +174,7 @@ const clientStrings = {
     </main>
 
     <footer class="foot">
-      <p>{t.footer}</p>
+      <p>{t.footer} <a href={SITE_REPO} rel="noopener">GitHub</a></p>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

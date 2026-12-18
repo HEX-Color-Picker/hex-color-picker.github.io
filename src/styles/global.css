@@ -311,3 +311,77 @@ button { cursor: pointer; }
 
 /* RTL: keep codes readable */
 [dir='rtl'] .hex-field input { text-align: right; }
+
+/* ---------- Nav ---------- */
+.bar-nav { display: flex; align-items: center; gap: 18px; }
+.nav-link { color: inherit; font-weight: 600; font-size: 0.95rem; text-underline-offset: 4px; }
+.nav-link:not(:hover) { text-decoration: none; }
+.nav-link[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
+@media (max-width: 520px) { .nav-link { font-size: 0.85rem; } .bar-nav { gap: 10px; } .brand span { display: none; } }
+
+/* ---------- Dark button + promo ---------- */
+.btn-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #15161a; color: #fff; text-decoration: none; font-weight: 700;
+  border-radius: 12px; padding: 12px 20px; white-space: nowrap;
+}
+.btn-dark:hover { background: #000; }
+.btn-dark.big { font-size: 1.15rem; padding: 16px 26px; border-radius: 14px; }
+.promo {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px;
+}
+.promo img { border-radius: 18px; }
+.promo h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin-bottom: 4px; }
+.promo p { margin: 0; color: #33363d; max-width: 60ch; }
+.promo p + p { margin-top: 8px; }
+.promo a:not(.btn-dark) { color: inherit; font-weight: 600; }
+@media (max-width: 760px) { .promo { grid-template-columns: 1fr; } }
+
+/* ---------- Windows page ---------- */
+.win-stage { min-height: auto; }
+.win-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(28px, 5vw, 56px);
+}
+.win-icon { border-radius: 20px; background: #fff; padding: 6px; margin-bottom: 20px; }
+.win-copy h1 {
+  margin: 0 0 16px; font-weight: 800; font-variation-settings: 'wdth' 88, 'opsz' 96;
+  font-size: clamp(2.6rem, 6.5vw, 5.6rem); line-height: 0.92; letter-spacing: -0.015em;
+}
+.win-lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); max-width: 34ch; margin: 0 0 28px; }
+.win-meta { margin: 14px 0 0; font-size: 0.92rem; opacity: 0.8; }
+.win-shot { margin: 0; }
+.win-shot img {
+  display: block; width: 100%; height: auto; border-radius: 22px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.12);
+  margin-bottom: calc(-1 * clamp(60px, 10vw, 140px));
+}
+.win .sheet { padding-top: clamp(90px, 13vw, 180px); }
+.win-magnifier { margin: 0; }
+.win-magnifier img { display: block; width: 100%; max-width: 800px; height: auto; border-radius: var(--r-lg); border: 1px solid var(--line); }
+.features { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; }
+.features > div { border-top: 1px solid var(--line); padding: 18px 0 22px; }
+.features dt { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+.features dd { margin: 0; color: #33363d; }
+.keys { border-collapse: collapse; width: 100%; max-width: 720px; margin-top: 16px; }
+.keys th { text-align: start; font-size: 0.9rem; color: var(--muted); font-weight: 600; padding: 8px 0; }
+.keys td { border-top: 1px solid var(--line); padding: 12px 16px 12px 0; }
+.keys kbd { font-family: var(--mono); font-size: 0.92rem; background: #f3f4f6; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+@media (max-width: 860px) {
+  .win-hero { grid-template-columns: 1fr; }
+  .win-shot { max-width: 340px; }
+}
+
+/* ---------- GitHub star ---------- */
+.gh-star {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: inherit; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 5px 12px;
+}
+.gh-star:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.foot a { color: inherit; font-weight: 600; }
+@media (max-width: 520px) { .gh-label { display: none; } .gh-star { padding: 6px 8px; } }
+.lang summary, .nav-link { white-space: nowrap; }
+.lang-short { display: none; }
+@media (max-width: 520px) { .lang-full { display: none; } .lang-short { display: inline; } .lang summary { padding: 6px 10px; } }

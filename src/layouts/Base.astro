@@ -14,10 +14,11 @@ interface Props {
   lang?: LocaleCode;
   ogAlt?: string;
   alternates?: boolean;
+  pathFor?: (code: LocaleCode) => string;
 }
 const {
   title, description, color = '#00A88F', ogImage = '/og.png', noindex = false, jsonLd = [],
-  lang = defaultLocale, ogAlt = 'HEX Color Picker', alternates = true,
+  lang = defaultLocale, ogAlt = 'HEX Color Picker', alternates = true, pathFor = localePath,
 } = Astro.props;
 const loc = locales.find((l) => l.code === lang)!;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -50,8 +51,8 @@ const og = new URL(ogImage, Astro.site);
     <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content={loc.og} />
     {locales.filter((l) => l.code !== lang).map((l) => <meta property="og:locale:alternate" content={l.og} />)}
-    {alternates && !noindex && locales.map((l) => <link rel="alternate" hreflang={l.hreflang} href={new URL(localePath(l.code), Astro.site)} />)}
-    {alternates && !noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    {alternates && !noindex && locales.map((l) => <link rel="alternate" hreflang={l.hreflang} href={new URL(pathFor(l.code), Astro.site)} />)}
+    {alternates && !noindex && <link rel="alternate" hreflang="x-default" href={new URL(pathFor(defaultLocale), Astro.site)} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

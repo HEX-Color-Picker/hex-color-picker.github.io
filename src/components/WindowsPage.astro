@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import { winDicts, locales, windowsPath, WINDOWS_DOWNLOAD, WINDOWS_REPO, type LocaleCode } from '../i18n';
+
+interface Props { lang: LocaleCode }
+const { lang } = Astro.props;
+const w = winDicts[lang];
+const loc = locales.find((l) => l.code === lang)!;
+const site = 'https://hex-color-picker.github.io';
+const color = '#F97316';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'HEX Color Picker for Windows',
+    description: w.description,
+    inLanguage: loc.hreflang,
+    url: site + windowsPath(lang),
+    downloadUrl: WINDOWS_DOWNLOAD,
+    installUrl: WINDOWS_DOWNLOAD,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Windows 10, Windows 11',
+    image: site + '/windows/app-icon.webp',
+    screenshot: [site + '/windows/app.webp', site + '/windows/magnifier.webp'],
+    license: 'https://opensource.org/licenses/MIT',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    sameAs: [WINDOWS_REPO],
+  },
+];
+---
+
+<Base
+  title={w.title}
+  description={w.description}
+  lang={lang}
+  color={color}
+  ogAlt={w.title}
+  jsonLd={jsonLd}
+  pathFor={windowsPath}
+>
+  <div class="app win" style={`--c:${color};--ink:#000000`}>
+    <section class="stage win-stage">
+      <SiteHeader lang={lang} pathFor={windowsPath} current="windows" />
+      <div class="win-hero">
+        <div class="win-copy">
+          <img class="win-icon" src="/windows/app-icon.webp" alt="" width="88" height="88" />
+          <h1>{w.h1}</h1>
+          <p class="win-lead">{w.lead}</p>
+          <a class="btn-dark big" href={WINDOWS_DOWNLOAD} rel="noopener">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V12.9h-9.7zm0-16.2v7.3H21V2.5z"/></svg>
+            {w.download}
+          </a>
+          <p class="win-meta">{w.meta}</p>
+        </div>
+        <figure class="win-shot">
+          <img src="/windows/app.webp" alt={w.shotApp} width="800" height="1360" />
+        </figure>
+      </div>
+    </section>
+
+    <main class="sheet">
+      <figure class="block win-magnifier">
+        <img src="/windows/magnifier.webp" alt={w.shotMagnifier} width="800" height="500" loading="lazy" />
+      </figure>
+
+      <section class="block" aria-labelledby="feat-h">
+        <h2 id="feat-h">{w.featuresH}</h2>
+        <dl class="features">
+          {w.features.map(([title, text]) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="block" aria-labelledby="keys-h">
+        <h2 id="keys-h">{w.shortcutsH}</h2>
+        <table class="keys">
+          <thead><tr><th scope="col">{w.keyCol}</th><th scope="col">{w.actionCol}</th></tr></thead>
+          <tbody>
+            {w.shortcuts.map(([k, a]) => (
+              <tr><td><kbd>{k}</kbd></td><td>{a}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block promo" aria-labelledby="free-h">
+        <img src="/windows/app-icon.webp" alt="" width="72" height="72" loading="lazy" />
+        <div>
+          <h2 id="free-h">{w.freeH}</h2>
+          <p>{w.freeP}</p>
+          <p><a href={WINDOWS_REPO} rel="noopener">{w.source}</a></p>
+        </div>
+        <a class="btn-dark" href={WINDOWS_DOWNLOAD} rel="noopener">{w.download}</a>
+      </section>
+    </main>
+  </div>
+</Base>
