@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import { formats, inkFor, hexToRgb, scale, harmonies, contrast } from '../lib/color';
+import { dicts, locales, localePath, fill, type LocaleCode } from '../i18n';
+
+interface Props { lang: LocaleCode }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const loc = locales.find((l) => l.code === lang)!;
+
+const start = '#00A88F';
+const f = formats(start);
+const ink = inkFor(hexToRgb(start));
+const shades = scale(start);
+const harm = harmonies(start);
+const harmonyRows: (keyof typeof harm)[] = ['complementary', 'analogous', 'triadic', 'split', 'tetradic'];
+const rows: [keyof typeof f, string][] = [
+  ['rgb', 'RGB'],
+  ['hsl', 'HSL'],
+  ['hsv', 'HSV'],
+  ['oklch', 'OKLCH'],
+];
+const cW = contrast(hexToRgb(start), { r: 255, g: 255, b: 255 });
+const cB = contrast(hexToRgb(start), { r: 0, g: 0, b: 0 });
+const faq = t.faq;
+const site = 'https://hex-color-picker.github.io';
+const url = site + localePath(lang);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HEX Color Picker',
+    alternateName: t.h1,
+    description: t.description,
+    inLanguage: loc.hreflang,
+    url,
+    image: site + '/og.png',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: loc.hreflang,
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
+  },
+];
+const grade = (c: number) => (c >= 7 ? 'AAA' : c >= 4.5 ? 'AA' : c >= 3 ? t.aaLarge : t.fails);
+const clientStrings = {
+  copied: t.copied, copyBlocked: t.copyBlocked, svValue: t.svValue, aaLarge: t.aaLarge, fails: t.fails, copyThe: t.copyThe,
+};
+---
+
+
+<Base
+  title={t.title}
+  description={t.description}
+  lang={lang}
+  ogAlt={t.ogAlt}
+  color={start}
+  jsonLd={jsonLd}
+>
+  <div class="app" id="app" style={`--c:${start};--ink:${ink}`} data-i18n={JSON.stringify(clientStrings)}>
+    <section class="stage">
+      <header class="bar">
+        <a class="brand" href="/">
+          <img src="/logo.svg" alt="" width="28" height="28" />
+          <span>HEX Color Picker</span>
+        </a>
+        <details class="lang">
+          <summary><span class="sr-only">{t.language}: </span>{loc.name}</summary>
+          <ul>
+            {locales.map((l) => (
+              <li><a href={localePath(l.code)} data-locale-link hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'page' : undefined}>{l.name}</a></li>
+            ))}
+          </ul>
+        </details>
+      </header>
+
+      <div class="stage-body">
+        <div class="readout">
+          <h1 class="stage-title">{t.h1}</h1>
+          <label class="hex-field">
+            <span class="sr-only">{t.hexLabel}</span>
+            <input id="hex" dir="ltr" value={start} spellcheck="false" autocomplete="off" maxlength="7" inputmode="text" />
+          </label>
+          <dl class="codes">
+            {rows.map(([k, label]) => (
+              <div class="code">
+                <dt>{label}</dt>
+                <dd dir="ltr"><output data-fmt={k}>{f[k]}</output></dd>
+                <button class="copy" type="button" data-copy={k} aria-label={fill(t.copyThe, { x: label })}>{t.copy}</button>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="tray" role="group" aria-label={t.pickerGroup}>
+          <div class="sv" id="sv" tabindex="0" role="slider" aria-label={t.svLabel}>
+            <span class="sv-knob" id="svKnob"></span>
+          </div>
+          <input class="hue" id="hue" type="range" min="0" max="360" step="1" value="171" aria-label={t.hue} />
+          <div class="tray-actions">
+            <button type="button" class="btn" id="eyedrop">{t.eyedropper}</button>
+            <button type="button" class="btn ghost" id="random">{t.random}</button>
+            <button type="button" class="btn primary" id="copyHex">{t.copyHex}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="sheet">
+      <section class="block" aria-labelledby="shades-h">
+        <h2 id="shades-h">{t.shadesH}</h2>
+        <p class="hint">{t.shadesHint}</p>
+        <ol class="band" id="shades">
+          {shades.map((h) => (
+            <li><button type="button" style={`--s:${h}`} data-pick={h}><span>{h}</span></button></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="harm-h">
+        <h2 id="harm-h">{t.harmoniesH}</h2>
+        <div class="harmonies" id="harmonies">
+          {harmonyRows.map((k) => (
+            <div class="harmony">
+              <h3>{t[k]}</h3>
+              <ul class="chips" data-harmony={k}>
+                {harm[k].map((h) => (
+                  <li><button type="button" style={`--s:${h}`} data-pick={h}><span>{h}</span></button></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="contrast-h">
+        <h2 id="contrast-h">{t.contrastH}</h2>
+        <div class="contrast">
+          <figure class="sample on-white">
+            <p class="sample-text">{t.sample}</p>
+            <figcaption>{t.onWhite} <b id="cw">{cW.toFixed(2)}:1</b> <span class="grade" id="cwg">{grade(cW)}</span></figcaption>
+          </figure>
+          <figure class="sample on-black">
+            <p class="sample-text">{t.sample}</p>
+            <figcaption>{t.onBlack} <b id="cb">{cB.toFixed(2)}:1</b> <span class="grade" id="cbg">{grade(cB)}</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="hist-h">
+        <h2 id="hist-h">{t.recentH}</h2>
+        <ul class="chips history" id="history">
+          <li class="empty">{t.recentEmpty}</li>
+        </ul>
+      </section>
+
+      <section class="block prose" aria-labelledby="about-h">
+        <h2 id="about-h">{t.howH}</h2>
+        {t.howP.map((p) => <p set:html={p} />)}
+      </section>
+      <section class="block faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">{t.faqH}</h2>
+        {faq.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary>{q}</summary>
+            <p set:html={a} />
+          </details>
+        ))}
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>{t.footer}</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/app';
+</script>

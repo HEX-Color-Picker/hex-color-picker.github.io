@@ -1,0 +1,23 @@
+import type { Dict } from './dict/en';
+import en from './dict/en';
+import es from './dict/es';
+import pt from './dict/pt';
+import fr from './dict/fr';
+import de from './dict/de';
+import it from './dict/it';
+import pl from './dict/pl';
+import tr from './dict/tr';
+import ru from './dict/ru';
+import uk from './dict/uk';
+import id from './dict/id';
+import hi from './dict/hi';
+import ar from './dict/ar';
+import zh from './dict/zh';
+import ja from './dict/ja';
+import ko from './dict/ko';
+import type { LocaleCode } from './locales';
+
+export const dicts: Record<LocaleCode, Dict> = { en, es, pt, fr, de, it, pl, tr, ru, uk, id, hi, ar, zh, ja, ko };
+export const fill = (s: string, x: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(x[k] ?? ''));
+export * from './locales';
+export type { Dict };
