@@ -26,3 +26,5 @@ pnpm-debug.log*
 # Windows app has its own repository
 windows-app/
 .claude/
+# Android app has its own repository
+android-app/
